@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI PM Mastery — Zero to Top 1%</title>
+    <meta name="description" content="Complete AI Product Management learning dashboard — from zero to top 1% with free resources.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Ambient Background -->
+    <div class="ambient-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <span class="logo-icon">🚀</span>
+                <div class="logo-text">
+                    <h1>AI PM Mastery</h1>
+                    <span class="logo-sub">Zero → Top 1%</span>
+                </div>
+            </div>
+            <button class="sidebar-close" id="sidebarClose">✕</button>
+        </div>
+
+        <!-- Progress Ring -->
+        <div class="progress-widget">
+            <div class="progress-ring-container">
+                <svg class="progress-ring" width="80" height="80">
+                    <circle class="progress-ring-bg" cx="40" cy="40" r="34"/>
+                    <circle class="progress-ring-fill" id="progressRing" cx="40" cy="40" r="34"/>
+                </svg>
+                <span class="progress-percent" id="progressPercent">0%</span>
+            </div>
+            <div class="progress-label">
+                <span>Overall Progress</span>
+                <span class="progress-detail" id="progressDetail">0 / 7 phases</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section-label">LEARNING PATH</div>
+            <button class="nav-item active" data-page="overview">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-text">Overview & Roadmap</span>
+                <span class="nav-badge" id="badge-overview"></span>
+            </button>
+            <button class="nav-item" data-page="phase1">
+                <span class="nav-icon">📋</span>
+                <span class="nav-text">Phase 1: PM Foundations</span>
+                <span class="nav-badge phase-badge" data-phase="1">Week 1-2</span>
+            </button>
+            <button class="nav-item" data-page="phase2">
+                <span class="nav-icon">🧠</span>
+                <span class="nav-text">Phase 2: AI/ML Literacy</span>
+                <span class="nav-badge phase-badge" data-phase="2">Week 3-4</span>
+            </button>
+            <button class="nav-item" data-page="phase3">
+                <span class="nav-icon">🔬</span>
+                <span class="nav-text">Phase 3: Evals & Thinking</span>
+                <span class="nav-badge phase-badge" data-phase="3">Week 5-6</span>
+            </button>
+            <button class="nav-item" data-page="phase4">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">Phase 4: Case Studies</span>
+                <span class="nav-badge phase-badge" data-phase="4">Week 7-8</span>
+            </button>
+            <button class="nav-item" data-page="phase5">
+                <span class="nav-icon">🔨</span>
+                <span class="nav-text">Phase 5: Build & Ship</span>
+                <span class="nav-badge phase-badge" data-phase="5">Week 9-10</span>
+            </button>
+            <button class="nav-item" data-page="phase6">
+                <span class="nav-icon">🎯</span>
+                <span class="nav-text">Phase 6: Interview Prep</span>
+                <span class="nav-badge phase-badge" data-phase="6">Week 11-12</span>
+            </button>
+            <button class="nav-item" data-page="phase7">
+                <span class="nav-icon">💼</span>
+                <span class="nav-text">Phase 7: Job Hunt</span>
+                <span class="nav-badge phase-badge" data-phase="7">Week 13+</span>
+            </button>
+
+            <div class="nav-section-label">RESOURCES</div>
+            <button class="nav-item" data-page="tools">
+                <span class="nav-icon">🛠️</span>
+                <span class="nav-text">Tools & AI Products</span>
+                <span class="nav-badge">13 Tools</span>
+            </button>
+            <button class="nav-item" data-page="resources">
+                <span class="nav-icon">🔗</span>
+                <span class="nav-text">Free Resources & Links</span>
+            </button>
+            <button class="nav-item" data-page="glossary">
+                <span class="nav-icon">📖</span>
+                <span class="nav-text">AI PM Glossary</span>
+            </button>
+            <button class="nav-item" data-page="tracker">
+                <span class="nav-icon">✅</span>
+                <span class="nav-text">Progress Tracker</span>
+            </button>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Top Bar -->
+        <header class="topbar">
+            <button class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="topbar-search">
+                <input type="text" id="searchInput" placeholder="Search concepts, resources, terms..." autocomplete="off">
+                <span class="search-icon">🔍</span>
+            </div>
+            <div class="topbar-actions">
+                <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="content-area" id="contentArea">
+            <div class="content-loader" id="contentLoader">
+                <div class="loader-spinner"></div>
+                <p>Loading content...</p>
+            </div>
+            <article class="markdown-content" id="markdownContent"></article>
+        </div>
+
+        <!-- Search Results Overlay -->
+        <div class="search-overlay" id="searchOverlay">
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

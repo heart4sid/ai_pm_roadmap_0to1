@@ -1,0 +1,10 @@
+# Exclude PDF
+ai-pm-plan.pdf
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Node
+node_modules/
